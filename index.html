@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070914" />
+  <meta name="description" content="Quiz de Administração da Produção: projeto de produtos e processos, tipos de processo, layout, capacidade e qualidade." />
+  <title>Quiz Futurista — Projetos & Processos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #070914;
+      --card: rgba(16, 24, 48, 0.82);
+      --card-light: rgba(255, 255, 255, 0.06);
+      --primary: #00f5ff;
+      --secondary: #ff2df7;
+      --success: #00ff9d;
+      --danger: #ff3b6b;
+      --warning: #ffd166;
+      --text: #f4f7ff;
+      --muted: #9fabcf;
+      --border: rgba(255, 255, 255, 0.14);
+      --font-display: "Chakra Petch", "Sora", system-ui, sans-serif;
+      --font-body: "Sora", system-ui, -apple-system, sans-serif;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top left, rgba(0, 245, 255, 0.22), transparent 38%),
+        radial-gradient(circle at bottom right, rgba(255, 45, 247, 0.18), transparent 38%),
+        linear-gradient(180deg, #050713, #0a1022 70%, #050713);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 34px 34px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0.12));
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0.12));
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(0, 245, 255, 0.13);
+      filter: blur(48px);
+      top: 12%;
+      right: -80px;
+      animation: floatOrb 7s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(80px) scale(1.15); }
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen { display: none; animation: fadeIn 0.35s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card, .quiz-card, .result-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(20px, 5vw, 26px);
+      box-shadow:
+        0 0 25px rgba(0, 245, 255, 0.10),
+        0 0 45px rgba(255, 45, 247, 0.07),
+        inset 0 0 30px rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .hero-card::before, .quiz-card::before, .result-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 18px; right: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+      opacity: 0.85;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: 8px 12px;
+      border: 1px solid rgba(0, 245, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(0, 245, 255, 0.07);
+      margin-bottom: 18px;
+    }
+    .badge span {
+      width: 7px; height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--success);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(27px, 8vw, 33px);
+      line-height: 1.06;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+    h1 strong {
+      color: var(--primary);
+      text-shadow: 0 0 18px rgba(0, 245, 255, 0.55);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(14px, 4vw, 15px);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stat-box {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 18px;
+    }
+    .stat-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .stat-box b {
+      font-family: var(--font-display);
+      font-size: 21px;
+      color: var(--text);
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+
+    .primary-btn {
+      margin-top: 10px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      color: #03101f;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.30), 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .primary-btn:active { transform: scale(0.97); }
+
+    .secondary-btn {
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    .secondary-btn:active { transform: scale(0.98); }
+
+    .mini-note {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.45;
+    }
+
+    /* QUIZ */
+    .top-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .phase-pill {
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: #06101c;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    .score-pill {
+      font-size: 13px;
+      color: var(--text);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .score-pill b { font-family: var(--font-display); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 11px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.6);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .phase-title {
+      font-family: var(--font-display);
+      margin-bottom: 5px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .question-counter { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .question-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(18px, 5.4vw, 21px);
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .answers { display: flex; flex-direction: column; gap: 11px; }
+    .answer-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.055);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.11);
+      font-size: 15px;
+      line-height: 1.38;
+      opacity: 0;
+      animation: answerIn .4s ease forwards;
+    }
+    @keyframes answerIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .answer-btn .key {
+      flex: 0 0 auto;
+      width: 26px; height: 26px;
+      display: grid; place-items: center;
+      font-family: var(--font-display);
+      font-size: 13px; font-weight: 700;
+      border-radius: 9px;
+      color: var(--primary);
+      background: rgba(0, 245, 255, 0.10);
+      border: 1px solid rgba(0, 245, 255, 0.25);
+      transition: all .2s ease;
+    }
+    .answer-btn .atext { padding-top: 2px; }
+    .answer-btn:not(:disabled):active { transform: scale(0.985); }
+    .answer-btn:not(:disabled):hover {
+      border-color: rgba(0, 245, 255, 0.4);
+      background: rgba(0, 245, 255, 0.06);
+    }
+    .answer-btn:disabled { cursor: default; }
+    .answer-btn.correct {
+      background: rgba(0, 255, 157, 0.15);
+      border-color: rgba(0, 255, 157, 0.8);
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.20);
+    }
+    .answer-btn.correct .key {
+      color: #03130c; background: var(--success); border-color: var(--success);
+    }
+    .answer-btn.wrong {
+      background: rgba(255, 59, 107, 0.15);
+      border-color: rgba(255, 59, 107, 0.85);
+      box-shadow: 0 0 18px rgba(255, 59, 107, 0.20);
+    }
+    .answer-btn.wrong .key {
+      color: #1b0309; background: var(--danger); border-color: var(--danger);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+    }
+    .feedback.show { display: block; }
+    .feedback.correct-text { border-color: rgba(0, 255, 157, 0.5); color: var(--success); }
+    .feedback.wrong-text { border-color: rgba(255, 59, 107, 0.5); color: #ff9ab1; }
+
+    .next-btn {
+      display: none;
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      color: #071022;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+    .next-btn.show { display: block; }
+    .next-btn:active { transform: scale(0.98); }
+
+    /* RESULT */
+    .result-icon {
+      width: 82px; height: 82px;
+      border-radius: 26px;
+      display: grid; place-items: center;
+      font-size: 42px;
+      background: linear-gradient(135deg, rgba(0,245,255,0.18), rgba(255,45,247,0.18));
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.18);
+    }
+    .final-score {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 13vw, 50px);
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: 0 0 22px rgba(0, 245, 255, 0.55);
+      margin: 10px 0 2px;
+    }
+    .record-flag {
+      display: none;
+      width: fit-content;
+      font-family: var(--font-display);
+      font-size: 12px; font-weight: 700;
+      letter-spacing: .6px;
+      color: #1b0e00;
+      background: linear-gradient(135deg, var(--warning), #ff8a3c);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin: 4px 0 8px;
+    }
+    .record-flag.show { display: block; }
+    .best-line { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .best-line b { color: var(--text); font-family: var(--font-display); }
+    .result-message { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+    .phase-report { display: flex; flex-direction: column; gap: 9px; }
+    .report-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .report-item b { color: var(--text); }
+    .report-item .score-tag { font-family: var(--font-display); font-weight: 700; }
+    .report-item .score-tag.good { color: var(--success); }
+    .report-item .score-tag.mid  { color: var(--warning); }
+    .report-item .score-tag.low  { color: var(--danger); }
+
+    /* REVIEW */
+    .review-toggle {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .4px;
+      color: var(--text);
+      background: rgba(255, 59, 107, 0.10);
+      border: 1px solid rgba(255, 59, 107, 0.4);
+    }
+    .review-toggle:active { transform: scale(0.98); }
+    .review-list {
+      display: none;
+      margin-top: 12px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-list.show { display: flex; }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-left: 3px solid var(--danger);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .review-card .rphase {
+      font-family: var(--font-display);
+      font-size: 11px; letter-spacing: .8px; text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 7px;
+    }
+    .review-card .rq { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+    .review-card .rrow { font-size: 13px; line-height: 1.4; margin-bottom: 5px; display: flex; gap: 7px; }
+    .review-card .rrow .tag { flex: 0 0 auto; font-weight: 700; }
+    .review-card .rwrong .tag { color: var(--danger); }
+    .review-card .rright .tag { color: var(--success); }
+    .review-card .rwrong { color: #ff9ab1; }
+    .review-card .rright { color: var(--success); }
+    .review-card .rexp {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      border-top: 1px dashed rgba(255,255,255,0.12);
+      padding-top: 8px;
+    }
+    .perfect-note {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      color: var(--success);
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      text-align: center;
+    }
+
+    /* PARTICLES */
+    .floating-particles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0.5;
+      box-shadow: 0 0 12px var(--primary);
+      animation: particleMove linear infinite;
+    }
+    @keyframes particleMove {
+      from { transform: translateY(110vh); }
+      to   { transform: translateY(-20vh); }
+    }
+
+    @media (max-width: 360px) {
+      .app { padding: 12px; }
+      .hero-card, .quiz-card, .result-card { border-radius: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .answer-btn { opacity: 1; }
+      body::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-particles" id="particles" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- START -->
+    <section class="screen active" id="startScreen">
+      <div class="hero-card">
+        <div class="badge"><span></span> Sistema de Aprendizado</div>
+        <h1>Quiz <strong>Futurista</strong><br />Projetos &amp; Processos</h1>
+        <p class="subtitle" id="introSubtitle">
+          Avance pelas fases e teste seus conhecimentos de projeto de produtos, serviços, processos, layout, capacidade e qualidade.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box"><small>Fases</small><b id="statPhases">6</b></div>
+          <div class="stat-box"><small>Questões por partida</small><b id="statQuestions">30</b></div>
+          <div class="stat-box"><small>Pontos por acerto</small><b id="statPoints">10</b></div>
+          <div class="stat-box"><small>Pontuação máxima</small><b id="statMax">300</b></div>
+        </div>
+        <button class="primary-btn" onclick="startGame()">Iniciar missão</button>
+        <p class="mini-note" id="introNote">
+          As perguntas e as alternativas embaralham a cada partida. Toque na opção ou use as teclas 1–4.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen" id="quizScreen">
+      <div class="quiz-card">
+        <div class="top-panel">
+          <div class="phase-pill" id="phasePill">Fase 1</div>
+          <div class="score-pill">Pontos: <b id="scoreText">0</b></div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="phase-title" id="phaseTitle">Projeto de Produtos e Serviços</div>
+        <div class="question-counter" id="questionCounter">Questão 1 de 30</div>
+        <h2 class="question-title" id="questionText">Pergunta</h2>
+        <div class="answers" id="answersContainer"></div>
+        <div class="feedback" id="feedbackBox" role="status" aria-live="polite"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Próxima questão</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="resultScreen">
+      <div class="result-card">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <div class="badge"><span></span> Missão concluída</div>
+        <h1>Resultado Final</h1>
+        <div class="record-flag" id="recordFlag">🔥 Novo recorde!</div>
+        <div class="final-score"><span id="finalScore">0</span></div>
+        <p class="best-line">Melhor pontuação da sessão: <b id="bestScore">0</b></p>
+        <p class="result-message" id="resultMessage">Você finalizou o quiz.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><small>Acertos</small><b id="correctTotal">0</b></div>
+          <div class="stat-box"><small>Erros</small><b id="wrongTotal">0</b></div>
+        </div>
+
+        <div class="section-label">Desempenho por fase</div>
+        <div class="phase-report" id="phaseReport"></div>
+
+        <button class="review-toggle" id="reviewToggle" onclick="toggleReview()">Ver o que errei</button>
+        <div class="perfect-note" id="perfectNote" style="display:none;">Você gabaritou! Nada para revisar. 🎯</div>
+        <div class="review-list" id="reviewList"></div>
+
+        <button class="primary-btn" onclick="restartGame()">Jogar novamente</button>
+        <button class="secondary-btn" onclick="goHome()">Voltar ao início</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ====================== CONFIG ====================== */
+    const CONFIG = {
+      questionsPerPhase: 5,   // sorteadas (aleatoriamente) de cada fase por partida
+      pointsPerCorrect: 10
+    };
+
+    const phaseMeta = {
+      1: { full: "Projeto de Produtos e Serviços", short: "Produtos e Serviços" },
+      2: { full: "Geração e Triagem de Conceitos", short: "Conceitos" },
+      3: { full: "Tipos de Processos",             short: "Processos" },
+      4: { full: "Arranjo Físico e Layout",        short: "Layout" },
+      5: { full: "Capacidade Produtiva",           short: "Capacidade" },
+      6: { full: "Qualidade, Taguchi e Projeto Final", short: "Qualidade" }
+    };
+
+    /* ====================== BANCO DE QUESTÕES (48) ====================== */
+    /* correct = índice na ordem original; as alternativas são embaralhadas em tempo de execução */
+    const bank = [
+      /* ---------- FASE 1 ---------- */
+      { phase:1, q:"O que é um projeto de processo?",
+        a:["Um plano apenas financeiro da empresa.","A definição dos atributos do processo: tarefas, atividades e alocação de recursos.","A escolha do nome do produto.","A etapa final de venda ao cliente."],
+        correct:1, exp:"O projeto de processo organiza como o trabalho será feito: tarefas, atividades e recursos." },
+      { phase:1, q:"Qual é a importância de um bom projeto de produto ou serviço?",
+        a:["Apenas deixar o produto mais bonito.","Aumentar o estoque sem planejamento.","Satisfazer o consumidor e gerar resultado financeiro.","Evitar qualquer mudança no processo."],
+        correct:2, exp:"Um bom projeto busca atender o cliente e gerar bons resultados para a organização." },
+      { phase:1, q:"Qual alternativa representa um objetivo de um projeto?",
+        a:["Ignorar os prazos.","Garantir que as atividades planejadas sejam cumpridas.","Eliminar a avaliação do cliente.","Produzir sem recursos definidos."],
+        correct:1, exp:"Projetos garantem organização, cumprimento de atividades e alcance dos objetivos." },
+      { phase:1, q:"O que um projeto deve conter?",
+        a:["Apenas a propaganda final.","Somente o preço do produto.","Prazos, atividades planejadas e data de lançamento.","Apenas o nome da empresa."],
+        correct:2, exp:"Um projeto precisa de prazos, atividades, metas e informações que orientem sua execução." },
+      { phase:1, q:"Qual é a diferença principal entre projeto de produto/serviço e projeto de processo?",
+        a:["Produto define o que será oferecido; processo define como será produzido ou entregue.","Os dois significam exatamente a mesma coisa.","Processo é somente propaganda.","Produto é apenas a parte financeira."],
+        correct:0, exp:"O projeto do produto trata da oferta; o projeto de processo trata da forma de produzir/entregar." },
+      { phase:1, q:"Por que o projeto do produto e o do processo costumam ser desenvolvidos de forma integrada?",
+        a:["Porque são totalmente independentes.","Porque a forma de produzir influencia o que pode ser oferecido, e vice-versa.","Porque o processo só existe depois da venda.","Porque o cliente não deve ser consultado."],
+        correct:1, exp:"Produto e processo são interdependentes: decidir um afeta diretamente as possibilidades do outro." },
+      { phase:1, q:"Em qual ordem geralmente ocorrem as etapas do projeto de um produto?",
+        a:["Protótipo → conceito → venda.","Geração do conceito → triagem → projeto preliminar → avaliação → projeto final.","Venda → triagem → conceito.","Projeto final → conceito → triagem."],
+        correct:1, exp:"O fluxo vai da ideia inicial à versão final: conceito, triagem, projeto preliminar, avaliação/melhoria e projeto final." },
+      { phase:1, q:"O que significa 'projetar' em operações?",
+        a:["Apenas desenhar o logotipo.","Definir a forma, a função e os detalhes de produtos, serviços e processos.","Apenas calcular o preço de venda.","Apenas contratar funcionários."],
+        correct:1, exp:"Projetar é definir forma, função e detalhes daquilo que será produzido e de como será produzido." },
+
+      /* ---------- FASE 2 ---------- */
+      { phase:2, q:"O que é geração de conceito?",
+        a:["Criar ideias para novos produtos ou serviços.","Descartar todos os produtos antigos.","Produzir em massa imediatamente.","Medir a capacidade produtiva."],
+        correct:0, exp:"Geração de conceito é a fase em que surgem ideias e possibilidades de produtos ou serviços." },
+      { phase:2, q:"Quais fontes podem gerar ideias para novos produtos ou serviços?",
+        a:["Apenas os diretores.","Consumidores, marketing, pesquisa de mercado e concorrentes.","Somente fornecedores.","Somente o setor de limpeza."],
+        correct:1, exp:"Ideias vêm de consumidores, marketing, pesquisas, concorrência e outras áreas." },
+      { phase:2, q:"O que significa triagem de conceito?",
+        a:["Produzir todas as ideias sem análise.","Escolher ideias aleatoriamente.","Avaliar as ideias e selecionar as mais viáveis.","Eliminar todas as sugestões dos clientes."],
+        correct:2, exp:"A triagem filtra ideias considerando mercado, recursos e limitações." },
+      { phase:2, q:"Na triagem, por que considerar os recursos disponíveis?",
+        a:["Porque toda ideia é possível, mesmo sem recursos.","Para escolher ideias compatíveis com capacidade, orçamento e tecnologia.","Porque recursos não interferem no projeto.","Porque a empresa deve evitar planejamento."],
+        correct:1, exp:"Uma ideia só deve avançar se for viável diante dos recursos e limitações da empresa." },
+      { phase:2, q:"Uma empresa recebeu muitas ideias, mas tem pouco orçamento. Qual etapa ajuda a escolher as melhores?",
+        a:["Geração de conceito.","Triagem de conceito.","Produção contínua.","Serviço de massa."],
+        correct:1, exp:"A triagem seleciona as ideias mais adequadas antes de investir no desenvolvimento." },
+      { phase:2, q:"Quais critérios são normalmente usados para avaliar um conceito na triagem?",
+        a:["Viabilidade, aceitabilidade e vulnerabilidade (risco).","Apenas a cor do produto.","Apenas a opinião de um único gerente.","Apenas o nome comercial."],
+        correct:0, exp:"Avalia-se se dá para fazer (viabilidade), se vale a pena (aceitabilidade) e quais os riscos (vulnerabilidade)." },
+      { phase:2, q:"O que é viabilidade na avaliação de um conceito?",
+        a:["Se a empresa tem capacidade, recursos e habilidade para realizar a ideia.","Se o produto tem uma embalagem bonita.","Se o concorrente gostou da ideia.","Se há propaganda suficiente."],
+        correct:0, exp:"Viabilidade responde: a organização consegue fazer isso com os recursos que tem?" },
+      { phase:2, q:"O que a aceitabilidade avalia em um conceito?",
+        a:["Apenas o custo da matéria-prima.","Se vale a pena: o retorno e a satisfação compensam diante do risco.","Apenas o número de funcionários.","Apenas a cor da marca."],
+        correct:1, exp:"Aceitabilidade pesa o retorno e a satisfação esperados em relação ao esforço e ao risco." },
+
+      /* ---------- FASE 3 ---------- */
+      { phase:3, q:"Qual processo costuma ter longo período de projeto, baixo volume e grande variedade?",
+        a:["Processo contínuo.","Processo de projeto.","Processo em massa.","Produção em lotes."],
+        correct:1, exp:"Processos de projeto atendem itens específicos, com baixo volume e alta variedade." },
+      { phase:3, q:"Qual é um exemplo de processo de projeto?",
+        a:["Produção diária de refrigerante.","Construção de um navio ou de uma ponte.","Caixa rápido de supermercado.","Fabricação padronizada de parafusos."],
+        correct:1, exp:"Navios, pontes e grandes obras são exemplos clássicos de processo de projeto." },
+      { phase:3, q:"O processo de jobbing é caracterizado por:",
+        a:["Alta variedade e baixo volume.","Baixa variedade e alto volume.","Nenhuma customização.","Fluxo totalmente contínuo."],
+        correct:0, exp:"Jobbing tem alta variedade, baixo volume e itens feitos sob necessidade específica." },
+      { phase:3, q:"Qual tipo de processo tem alto volume, baixíssima variedade e fluxo previsível?",
+        a:["Processo de projeto.","Jobbing.","Processo contínuo.","Serviço profissional."],
+        correct:2, exp:"Processos contínuos têm alto volume, baixa variedade e fluxo ininterrupto e previsível." },
+      { phase:3, q:"Qual alternativa descreve melhor os serviços profissionais?",
+        a:["Baixo contato com o cliente e alta padronização.","Alto contato, mais customização e mais tempo no atendimento.","Produção contínua de bens físicos.","Atendimento automático e sem variação."],
+        correct:1, exp:"Serviços profissionais são personalizados e exigem maior contato e tempo com o cliente." },
+      { phase:3, q:"O que caracteriza a produção em lotes (batch)?",
+        a:["Volume e variedade médios, produzindo lotes que se repetem.","Volume altíssimo e nenhuma variedade.","Um único produto feito uma só vez.","Ausência total de repetição."],
+        correct:0, exp:"A produção em lotes fica num meio-termo: volumes e variedade médios, com lotes repetidos." },
+      { phase:3, q:"Qual é a relação geral entre volume e variedade nos tipos de processo?",
+        a:["Quanto maior o volume, maior a variedade.","Volume e variedade não têm relação.","Quanto maior o volume, menor tende a ser a variedade.","Variedade só existe em alto volume."],
+        correct:2, exp:"Em geral, processos de alto volume têm baixa variedade, e os de alta variedade têm baixo volume." },
+      { phase:3, q:"Numa loja de serviços (service shop), o que se espera de volume e customização?",
+        a:["Níveis intermediários, entre o serviço profissional e o de massa.","Volume baixíssimo e nenhuma padronização.","Volume altíssimo e zero contato.","Apenas produção de bens físicos."],
+        correct:0, exp:"A loja de serviços fica no meio-termo: contato, customização e volume intermediários." },
+
+      /* ---------- FASE 4 ---------- */
+      { phase:4, q:"O que é arranjo físico (layout)?",
+        a:["A forma como os recursos são posicionados no ambiente de operação.","A escolha do preço final.","A marca do produto.","A propaganda da empresa."],
+        correct:0, exp:"Layout define como pessoas, máquinas, equipamentos e materiais são organizados no espaço." },
+      { phase:4, q:"Um bom layout deve considerar:",
+        a:["Somente a cor das paredes.","Segurança, fluxo, acessibilidade, conforto e flexibilidade.","Apenas o tamanho do prédio.","Somente o número de clientes."],
+        correct:1, exp:"Um bom layout melhora segurança, fluxo, acesso, conforto e a adaptação do processo." },
+      { phase:4, q:"No arranjo posicional, o recurso transformado (produto/cliente) costuma se mover entre os recursos?",
+        a:["Sim, sempre.","Não, ele geralmente permanece parado e os recursos vão até ele.","Sim, mas apenas em supermercados.","Não existe arranjo posicional."],
+        correct:1, exp:"No arranjo posicional o produto fica parado; equipamentos, pessoas e materiais se deslocam até ele." },
+      { phase:4, q:"Qual é um exemplo de arranjo físico posicional?",
+        a:["Linha de montagem de carros.","Canteiro de obras de uma rodovia ou prédio.","Caixa de supermercado.","Produção contínua de petróleo."],
+        correct:1, exp:"Em obras o produto fica parado e trabalhadores, materiais e máquinas se deslocam até ele." },
+      { phase:4, q:"Qual arranjo físico agrupa recursos semelhantes em uma mesma área?",
+        a:["Posicional.","Funcional (por processo).","Contínuo.","Por produto."],
+        correct:1, exp:"No layout funcional, recursos com funções parecidas ficam agrupados (ex.: setores)." },
+      { phase:4, q:"O que caracteriza o arranjo físico celular?",
+        a:["Recursos agrupados em células que processam uma família de produtos semelhantes.","Todos os recursos espalhados aleatoriamente.","O produto sempre parado num único ponto.","Ausência de qualquer agrupamento."],
+        correct:0, exp:"No arranjo celular, os recursos de uma célula atendem uma família de itens parecidos, do início ao fim." },
+      { phase:4, q:"O que é o arranjo físico por produto (em linha)?",
+        a:["Recursos dispostos na sequência das etapas de produção, como numa linha de montagem.","Recursos agrupados só por tipo de máquina.","O cliente parado e os recursos vindo até ele.","Nenhuma sequência definida."],
+        correct:0, exp:"No layout por produto, os recursos ficam na ordem das operações; o item percorre a linha." },
+      { phase:4, q:"Qual é um exemplo de arranjo físico funcional?",
+        a:["Linha contínua de engarrafamento.","Hospital com setores por especialidade ou oficina por tipo de máquina.","Construção de uma ponte.","Refinaria de petróleo em fluxo contínuo."],
+        correct:1, exp:"Hospitais por especialidade e oficinas por tipo de máquina agrupam recursos pela função que exercem." },
+
+      /* ---------- FASE 5 ---------- */
+      { phase:5, q:"O que é capacidade produtiva?",
+        a:["O máximo que uma operação consegue produzir ou atender em um período.","A quantidade de propaganda feita.","O preço do produto.","O número de concorrentes."],
+        correct:0, exp:"Capacidade produtiva é o quanto uma operação consegue produzir/atender num dado período." },
+      { phase:5, q:"Qual fator pode restringir a capacidade produtiva?",
+        a:["Máquinas, equipamentos e mão de obra.","O nome do produto.","A cor da embalagem.","A fonte usada no anúncio."],
+        correct:0, exp:"Máquinas, equipamentos, mão de obra, capital e demanda podem limitar a capacidade." },
+      { phase:5, q:"Quais são objetivos do planejamento e controle da capacidade?",
+        a:["Equilibrar custos, receitas, qualidade, velocidade e confiabilidade.","Somente cuidar das redes sociais.","Apenas a decoração.","Apenas a embalagem."],
+        correct:0, exp:"Planejar capacidade ajuda a controlar custos, receita, qualidade, velocidade e confiabilidade." },
+      { phase:5, q:"Qual é a primeira etapa do planejamento e controle da capacidade?",
+        a:["Escolher a política de capacidade.","Medir (ou prever) a demanda.","Comprar todos os equipamentos.","Criar a propaganda."],
+        correct:1, exp:"Antes de decidir capacidade, é preciso medir ou prever a demanda." },
+      { phase:5, q:"O que significa medir a demanda?",
+        a:["Prever ou estimar a procura dos clientes.","Escolher a cor do produto.","Contratar sem planejamento.","Reduzir todos os custos automaticamente."],
+        correct:0, exp:"Medir demanda é estimar quanto o mercado ou os clientes vão consumir." },
+      { phase:5, q:"Quais são políticas comuns de gestão da capacidade?",
+        a:["Capacidade nivelada, acompanhamento da demanda e gestão da demanda.","Apenas aumentar preços.","Apenas demitir funcionários.","Apenas ignorar a sazonalidade."],
+        correct:0, exp:"As três políticas clássicas: nivelar a capacidade, acompanhar a demanda (chase) e gerir a demanda." },
+      { phase:5, q:"O que é a política de capacidade nivelada (level capacity)?",
+        a:["Manter a capacidade constante, independentemente das variações de demanda.","Mudar a capacidade todo dia.","Eliminar qualquer estoque.","Atender só na alta temporada."],
+        correct:0, exp:"Na capacidade nivelada, a produção é mantida constante; estoques absorvem a variação da demanda." },
+      { phase:5, q:"Em que consiste a política de acompanhamento da demanda (chase)?",
+        a:["Ajustar a capacidade para acompanhar as variações da demanda.","Produzir sempre a mesma quantidade fixa.","Nunca contratar ou demitir.","Ignorar picos de procura."],
+        correct:0, exp:"Na política de chase, a capacidade sobe e desce conforme a demanda varia." },
+
+      /* ---------- FASE 6 ---------- */
+      { phase:6, q:"O que significa desempenho das funções da qualidade?",
+        a:["Garantir que os requisitos e as necessidades dos clientes sejam atendidos.","Aumentar o preço sem motivo.","Reduzir a quantidade de clientes.","Ignorar as avaliações."],
+        correct:0, exp:"A qualidade busca garantir que o produto/serviço atenda às necessidades dos clientes." },
+      { phase:6, q:"Qual é o objetivo do método de Taguchi?",
+        a:["Tornar o projeto robusto, mantendo o desempenho mesmo em condições adversas.","Eliminar todos os testes.","Vender produtos sem análise.","Evitar qualquer melhoria."],
+        correct:0, exp:"Taguchi busca projetos robustos, que funcionem bem mesmo diante de variações e condições adversas." },
+      { phase:6, q:"O que é um protótipo?",
+        a:["Uma versão de teste ou modelo inicial do produto.","O produto final vendido sem teste.","A propaganda da empresa.","O relatório financeiro."],
+        correct:0, exp:"Protótipo é uma versão preliminar usada para testar ideias e funcionalidades." },
+      { phase:6, q:"Por que avaliar e melhorar o projeto é importante?",
+        a:["Para corrigir falhas, melhorar o desempenho e atender melhor o cliente.","Para atrasar todos os projetos.","Para eliminar a necessidade de testes.","Para aumentar os erros do processo."],
+        correct:0, exp:"Avaliar e melhorar reduz erros, custos e problemas antes da entrega final." },
+      { phase:6, q:"Qual é a diferença entre projeto preliminar e projeto final?",
+        a:["O preliminar é a primeira solução; o final é a versão consolidada após testes e melhorias.","São exatamente a mesma coisa.","O final vem antes do preliminar.","O preliminar é a venda final."],
+        correct:0, exp:"O projeto preliminar inicia a solução; o final consolida a versão após ajustes." },
+      { phase:6, q:"O que é um projeto robusto, segundo a visão de Taguchi?",
+        a:["Aquele cujo desempenho é pouco sensível a variações nas condições de uso ou produção.","Aquele que só funciona em laboratório.","Aquele que ignora o cliente.","Aquele que nunca é testado."],
+        correct:0, exp:"Projeto robusto mantém o desempenho mesmo com variações de matéria-prima, uso ou ambiente." },
+      { phase:6, q:"O que faz o Desdobramento da Função Qualidade (QFD)?",
+        a:["Traduz as necessidades dos clientes em requisitos técnicos do projeto.","Define apenas o preço de venda.","Substitui toda a produção.","Elimina a opinião do cliente."],
+        correct:0, exp:"O QFD conecta o que o cliente quer aos requisitos técnicos que o projeto precisa cumprir." },
+      { phase:6, q:"Por que usar simulações ou protótipos antes da produção final?",
+        a:["Para testar e corrigir o projeto, reduzindo custo e tempo antes de produzir de fato.","Para gastar mais sem necessidade.","Para evitar qualquer avaliação.","Para atrasar o lançamento de propósito."],
+        correct:0, exp:"Testar antes (protótipo/simulação) revela problemas cedo, economizando custo e tempo." }
+    ];
+
+    /* ====================== ESTATÍSTICAS DERIVADAS ====================== */
+    const phaseNumbers = [...new Set(bank.map(x => x.phase))].sort((a, b) => a - b);
+    const totalPhases = phaseNumbers.length;
+    const questionsPerGame = phaseNumbers.reduce((sum, p) => {
+      const poolSize = bank.filter(x => x.phase === p).length;
+      return sum + Math.min(CONFIG.questionsPerPhase, poolSize);
+    }, 0);
+    const maxScore = questionsPerGame * CONFIG.pointsPerCorrect;
+
+    /* ====================== ESTADO ====================== */
+    let game = [];
+    let idx = 0, score = 0, correct = 0, wrong = 0, answered = false;
+    let missed = [];
+    let phaseResults = {};
+    let bestScore = 0;
+
+    /* ====================== ELEMENTOS ====================== */
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const phasePill = document.getElementById("phasePill");
+    const phaseTitle = document.getElementById("phaseTitle");
+    const scoreText = document.getElementById("scoreText");
+    const progressBar = document.getElementById("progressBar");
+    const questionCounter = document.getElementById("questionCounter");
+    const questionText = document.getElementById("questionText");
+    const answersContainer = document.getElementById("answersContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+
+    /* ====================== HELPERS ====================== */
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildGame() {
+      const list = [];
+      phaseNumbers.forEach(p => {
+        const pool = bank.filter(x => x.phase === p);
+        const chosen = shuffle(pool).slice(0, Math.min(CONFIG.questionsPerPhase, pool.length));
+        chosen.forEach(item => {
+          const order = shuffle(item.a.map((_, i) => i));
+          list.push({
+            phase: item.phase,
+            question: item.q,
+            answers: order.map(i => item.a[i]),
+            correct: order.indexOf(item.correct),
+            explanation: item.exp
+          });
+        });
+      });
+      return list;
+    }
+
+    function fillIntroStats() {
+      document.getElementById("statPhases").textContent = totalPhases;
+      document.getElementById("statQuestions").textContent = questionsPerGame;
+      document.getElementById("statPoints").textContent = CONFIG.pointsPerCorrect;
+      document.getElementById("statMax").textContent = maxScore;
+    }
+
+    /* ====================== PARTÍCULAS ====================== */
+    function createParticles() {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      const container = document.getElementById("particles");
+      const total = 18;
+      for (let i = 0; i < total; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDuration = 6 + Math.random() * 8 + "s";
+        p.style.animationDelay = Math.random() * 6 + "s";
+        p.style.opacity = 0.25 + Math.random() * 0.45;
+        container.appendChild(p);
+      }
+    }
+
+    /* ====================== TELAS ====================== */
+    function showScreen(screen) {
+      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    }
+
+    function startGame() {
+      game = buildGame();
+      idx = 0; score = 0; correct = 0; wrong = 0; answered = false;
+      missed = [];
+      phaseResults = {};
+      phaseNumbers.forEach(p => { phaseResults[p] = { correct: 0, total: 0 }; });
+      game.forEach(g => { phaseResults[g.phase].total++; });
+      showScreen(quizScreen);
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const cur = game[idx];
+      phasePill.textContent = "Fase " + cur.phase;
+      phaseTitle.textContent = phaseMeta[cur.phase].full;
+      scoreText.textContent = score;
+      questionCounter.textContent = "Questão " + (idx + 1) + " de " + game.length;
+      questionText.textContent = cur.question;
+      progressBar.style.width = ((idx) / game.length) * 100 + "%";
+
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      nextBtn.classList.remove("show");
+      answersContainer.innerHTML = "";
+
+      cur.answers.forEach((answer, i) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.style.animationDelay = (i * 0.05) + "s";
+        btn.setAttribute("aria-label", "Alternativa " + (i + 1) + ": " + answer);
+        const key = document.createElement("span");
+        key.className = "key";
+        key.textContent = (i + 1);
+        const txt = document.createElement("span");
+        txt.className = "atext";
+        txt.textContent = answer;
+        btn.appendChild(key);
+        btn.appendChild(txt);
+        btn.onclick = () => selectAnswer(i, btn);
+        answersContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      if (answered) return;
+      answered = true;
+      const cur = game[idx];
+      const buttons = answersContainer.querySelectorAll(".answer-btn");
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === cur.correct) btn.classList.add("correct");
+      });
+
+      if (selectedIndex === cur.correct) {
+        score += CONFIG.pointsPerCorrect;
+        correct++;
+        phaseResults[cur.phase].correct++;
+        feedbackBox.className = "feedback show correct-text";
+        feedbackBox.innerHTML = "✅ Resposta correta!<br>" + cur.explanation;
+      } else {
+        wrong++;
+        selectedButton.classList.add("wrong");
+        feedbackBox.className = "feedback show wrong-text";
+        feedbackBox.innerHTML = "❌ Resposta incorreta.<br>" + cur.explanation;
+        missed.push({
+          phase: cur.phase,
+          question: cur.question,
+          chosen: cur.answers[selectedIndex],
+          right: cur.answers[cur.correct],
+          explanation: cur.explanation
+        });
+      }
+
+      scoreText.textContent = score;
+      nextBtn.textContent = (idx === game.length - 1) ? "Ver resultado" : "Próxima questão";
+      nextBtn.classList.add("show");
+      nextBtn.focus();
+    }
+
+    function nextQuestion() {
+      idx++;
+      if (idx < game.length) loadQuestion();
+      else finishGame();
+    }
+
+    function finishGame() {
+      progressBar.style.width = "100%";
+      const pct = Math.round((correct / game.length) * 100);
+
+      document.getElementById("finalScore").textContent = score + " pts";
+      document.getElementById("correctTotal").textContent = correct;
+      document.getElementById("wrongTotal").textContent = wrong;
+
+      const isRecord = score > bestScore && bestScore > 0;
+      if (score > bestScore) bestScore = score;
+      document.getElementById("bestScore").textContent = bestScore + " pts";
+      document.getElementById("recordFlag").classList.toggle("show", isRecord);
+
+      const icon = document.getElementById("resultIcon");
+      const msg = document.getElementById("resultMessage");
+      if (pct >= 85) {
+        icon.textContent = "🏆";
+        msg.textContent = "Domínio do conteúdo! Você acertou " + pct + "% das questões.";
+      } else if (pct >= 60) {
+        icon.textContent = "⚡";
+        msg.textContent = "Bom desempenho: " + pct + "% de acerto. Revise os pontos abaixo para fechar as lacunas.";
+      } else {
+        icon.textContent = "🧠";
+        msg.textContent = "Você fez " + pct + "% de acerto. Use a revisão abaixo e jogue de novo — as questões mudam.";
+      }
+
+      // Desempenho por fase
+      const report = document.getElementById("phaseReport");
+      report.innerHTML = "";
+      phaseNumbers.forEach(p => {
+        const r = phaseResults[p];
+        const ratio = r.total ? r.correct / r.total : 0;
+        const cls = ratio >= 0.8 ? "good" : ratio >= 0.5 ? "mid" : "low";
+        const div = document.createElement("div");
+        div.className = "report-item";
+        div.innerHTML =
+          "<span>Fase " + p + ": <b>" + phaseMeta[p].short + "</b></span>" +
+          "<span class='score-tag " + cls + "'>" + r.correct + "/" + r.total + "</span>";
+        report.appendChild(div);
+      });
+
+      // Revisão de erros
+      const reviewToggle = document.getElementById("reviewToggle");
+      const reviewList = document.getElementById("reviewList");
+      const perfectNote = document.getElementById("perfectNote");
+      reviewList.classList.remove("show");
+      reviewList.innerHTML = "";
+
+      if (missed.length === 0) {
+        reviewToggle.style.display = "none";
+        perfectNote.style.display = "block";
+      } else {
+        perfectNote.style.display = "none";
+        reviewToggle.style.display = "block";
+        reviewToggle.textContent = "Ver o que errei (" + missed.length + ")";
+        missed.forEach(m => {
+          const card = document.createElement("div");
+          card.className = "review-card";
+          card.innerHTML =
+            "<div class='rphase'>" + phaseMeta[m.phase].short + "</div>" +
+            "<div class='rq'>" + m.question + "</div>" +
+            "<div class='rrow rwrong'><span class='tag'>Você:</span><span>" + m.chosen + "</span></div>" +
+            "<div class='rrow rright'><span class='tag'>Correta:</span><span>" + m.right + "</span></div>" +
+            "<div class='rexp'>" + m.explanation + "</div>";
+          reviewList.appendChild(card);
+        });
+      }
+
+      showScreen(resultScreen);
+    }
+
+    function toggleReview() {
+      const list = document.getElementById("reviewList");
+      const toggle = document.getElementById("reviewToggle");
+      const open = list.classList.toggle("show");
+      toggle.textContent = open ? "Ocultar revisão" : "Ver o que errei (" + missed.length + ")";
+    }
+
+    function restartGame() { startGame(); }
+    function goHome() { showScreen(startScreen); }
+
+    /* ====================== TECLADO ====================== */
+    document.addEventListener("keydown", (e) => {
+      if (!quizScreen.classList.contains("active")) return;
+      if (["1", "2", "3", "4"].includes(e.key) && !answered) {
+        const i = parseInt(e.key, 10) - 1;
+        const buttons = answersContainer.querySelectorAll(".answer-btn");
+        if (buttons[i]) buttons[i].click();
+      } else if ((e.key === "Enter" || e.key === " ") && answered && nextBtn.classList.contains("show")) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    /* ====================== INIT ====================== */
+    fillIntroStats();
+    createParticles();
+  </script>
+</body>
+</html>
